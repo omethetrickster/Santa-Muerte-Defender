@@ -39,7 +39,7 @@
 <script>
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 const W=cv.width,H=cv.height,GROUND=H-70;
-let running=false,frame=0,round=1,wins={p:0,e:0},banner='',bannerT=0,shake=0;
+let stage='spirit';let running=false,frame=0,round=1,wins={p:0,e:0},banner='',bannerT=0,shake=0;
 const robeColors=['#f5f0e6','#1a1a1a','#6a1b9a','#b71c1c','#2e7d32','#f9a825','#1565c0'];
 const demonsRoster=[
  {name:'BRUTE OF WRATH',body:'#8e2434',dark:'#5e1224',eye:'#ff9800',speed:1.7,aggro:0.62,block:0.12,jump:0.02,dmg:1.45,range:120,kind:'brute'},
@@ -1103,7 +1103,7 @@ function draw(){
   if(bannerT>0){ctx.fillStyle='rgba(7,4,3,0.55)';ctx.fillRect(0,H/2-52,W,74);
     ctx.fillStyle='#f0c75e';ctx.font='italic 24px Georgia';ctx.textAlign='center';
     ctx.fillText(banner,W/2,H/2-8);ctx.textAlign='left';}}
-function loop(){update();draw();requestAnimationFrame(loop);}
+function loop(){requestAnimationFrame(loop);try{update();draw();}catch(e){console.error(e);}}
 addEventListener('keydown',e=>{keys[e.key]=true;
   if(running){if(e.key==='j'||e.key==='z')attack(P,'light');
     if(e.key==='k'||e.key==='x')attack(P,'heavy');

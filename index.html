@@ -10,6 +10,8 @@
   #wrap{display:flex;flex-direction:column;align-items:center;height:100dvh}
   header{padding:8px;text-align:center}
   h1{font-size:clamp(17px,4vw,26px);color:#f0c75e;letter-spacing:1px}
+  #stagewrap{position:relative;line-height:0}
+  #start{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:5;font-size:20px;padding:14px 30px;border-radius:24px;background:rgba(58,36,16,.92);box-shadow:0 0 24px rgba(240,199,94,.45)}
   canvas{background:radial-gradient(ellipse at 50% 90%,#2e1c0d 0%,#150d07 55%,#070403 100%);border:1px solid #6b4f1d;border-radius:8px;max-width:98vw}
   #msg{padding:6px;font-style:italic;text-align:center;min-height:2em;font-size:clamp(13px,3vw,15px)}
   #controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:4px}
@@ -20,7 +22,7 @@
 <body>
 <div id="wrap">
   <header><h1>🕯️ Santa Muerte: Defender of the Devoted</h1></header>
-  <canvas id="game" width="640" height="420"></canvas>
+  <div id="stagewrap"><canvas id="game" width="640" height="420"></canvas><button id="start">Begin the Duel</button></div>
   <div id="msg">A demon has come for her devotees. She answers.</div>
   <div id="controls">
     <button data-k="left">◀</button><button data-k="right">▶</button>
@@ -34,7 +36,7 @@
     <button data-stage="teo">Teotihuacán</button><button data-stage="venta">La Venta</button>
     <button data-stage="spirit">Spiritual Realm</button><button data-stage="shrine">Her Shrine</button>
   </div>
-  <button id="transform" style="display:none;background:linear-gradient(90deg,#b71c1c,#f9a825,#2e7d32,#1565c0,#6a1b9a);color:#fff">✦ Transform: La Santa Muerte 7-Potencias</button><button id="start">Begin the Duel</button>
+  <button id="transform" style="display:none;background:linear-gradient(90deg,#b71c1c,#f9a825,#2e7d32,#1565c0,#6a1b9a);color:#fff">✦ Transform: La Santa Muerte 7-Potencias</button>
 </div>
 <script>
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
@@ -118,7 +120,7 @@ function endRound(winner){running=false;
   if(winner.isPlayer){wins.p++;banner='She prevails. The devotees sleep safe.';}
   else{wins.e++;banner='The dark takes this round… she rises again.';}
   bannerT=999;round++;
-  document.getElementById('start').textContent=(wins.p>=2||wins.e>=2)?'New Match':'Next Round';
+  const sb=document.getElementById('start');sb.textContent=(wins.p>=2||wins.e>=2)?'New Match':'Next Round';sb.style.display='';
   if(wins.p>=2||wins.e>=2){document.getElementById('msg').textContent=wins.p>=2?
     'Victory '+wins.p+'–'+wins.e+'. Death is ever-present, and she is patient.':
     'Defeat '+wins.p+'–'+wins.e+'. Even she must return tomorrow. Run it back.';}}
@@ -1119,7 +1121,7 @@ document.querySelectorAll('#controls button').forEach(b=>{
 document.querySelectorAll('#stages button').forEach(b=>b.onclick=()=>{stage=b.dataset.stage;});
 document.getElementById('start').onclick=()=>{
   if(wins.p>=2||wins.e>=2){wins={p:0,e:0};round=1;}
-  resetRound();running=true;document.getElementById('start').textContent='Restart Round';};
+  resetRound();running=true;document.getElementById('start').style.display='none';};
 resetRound();banner='She stands between her devotees and the dark.';bannerT=999;loop();
 document.getElementById('transform').onclick=()=>{if(P.hp<=20&&!transformed){transformed=true;
   document.getElementById('transform').style.display='none';banner='✦ La Santa Muerte 7-Potencias ✦';bannerT=140;shake=8;}};
